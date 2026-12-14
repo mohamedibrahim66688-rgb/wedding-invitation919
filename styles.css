@@ -1,0 +1,263 @@
+:root {
+  --ink: #4c302d;
+  --wine: #5a1f29;
+  --rose: #b78583;
+  --cream: #f8f0e7;
+  --gold: #c7a66a;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  overflow: hidden;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 50% 20%, rgba(255, 255, 255, .9), transparent 28rem),
+    linear-gradient(135deg, #efe6da, #faf6ef 48%, #eaded0);
+  font-family: "Cairo", "Noto Kufi Arabic", sans-serif;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  width: 22rem;
+  height: 22rem;
+  border: 1px solid rgba(199, 166, 106, .22);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+body::before { top: -14rem; right: -10rem; box-shadow: 0 0 0 2.2rem rgba(199, 166, 106, .025), 0 0 0 4.5rem rgba(199, 166, 106, .018); }
+body::after { bottom: -15rem; left: -11rem; box-shadow: 0 0 0 2.2rem rgba(199, 166, 106, .025), 0 0 0 4.5rem rgba(199, 166, 106, .018); }
+
+#fireworks {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.invitation {
+  position: relative;
+  z-index: 2;
+  width: min(92vw, 760px);
+  height: 100%;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+}
+
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: min(82vh, 680px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    linear-gradient(rgba(255,255,255,.78), rgba(255,255,255,.78)),
+    repeating-linear-gradient(45deg, transparent 0 18px, rgba(90,31,41,.018) 18px 19px);
+  border: 1px solid rgba(199, 166, 106, .62);
+  box-shadow: 0 20px 60px rgba(76, 48, 45, .12), inset 0 0 0 8px rgba(255,255,255,.54);
+  padding: 46px 48px 38px;
+  animation: appear 1.2s cubic-bezier(.2,.75,.25,1) both;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(199, 166, 106, .32);
+  pointer-events: none;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--gold);
+  font-family: "Cairo", sans-serif;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.intro {
+  margin: 0 0 4px;
+  font-size: clamp(.9rem, 2vw, 1.05rem);
+  color: #75635d;
+}
+
+.couple {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 3vw, 24px);
+  margin: 12px 0 4px;
+  direction: ltr;
+}
+
+.name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  color: var(--wine);
+  font-size: clamp(2.3rem, 7vw, 4.7rem);
+  letter-spacing: -2px;
+  line-height: 1.18;
+  text-shadow: 0 2px 0 rgba(255,255,255,.9);
+}
+
+.heart {
+  width: clamp(34px, 6vw, 52px);
+  display: inline-grid;
+  filter: drop-shadow(0 5px 8px rgba(122, 50, 62, .18));
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+.heart svg { width: 100%; }
+.heart path:first-child { fill: #b98e8c; }
+.heart .heart-shine { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; }
+
+.seal {
+  width: 58px;
+  height: 58px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin: 4px 0 8px;
+  position: relative;
+  color: var(--gold);
+  font-family: serif;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+.seal::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px dashed rgba(199, 166, 106, .72);
+  border-radius: 50%;
+}
+
+.verse {
+  margin: 4px 0 18px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(.86rem, 2vw, 1.08rem);
+  line-height: 1.9;
+  color: #68544f;
+}
+
+.details {
+  width: min(100%, 510px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  margin: 0 0 18px;
+  direction: rtl;
+}
+
+.detail {
+  min-height: 62px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-left: 1px solid rgba(199,166,106,.38);
+  padding: 4px 10px;
+}
+
+.detail:last-child { border-left: 0; }
+.detail-label { color: var(--gold); font-size: .78rem; margin-bottom: 3px; }
+.detail strong { font-size: .98rem; color: var(--ink); }
+.detail:last-child strong { font-family: Georgia, "Times New Roman", serif; font-size: 1.02rem; line-height: 1.3; }
+
+.location-link {
+  color: var(--wine);
+  font-size: .84rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(90, 31, 41, .32);
+  padding-bottom: 2px;
+  margin: 0 0 16px;
+  transition: color .2s ease, border-color .2s ease;
+}
+
+.location-link:hover { color: #9c5e62; border-color: currentColor; }
+
+.open-button {
+  border: 0;
+  background: var(--wine);
+  color: white;
+  min-width: 190px;
+  height: 54px;
+  border-radius: 100px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  font-family: "Cairo", sans-serif;
+  font-size: 1rem;
+  box-shadow: 0 12px 28px rgba(90,31,41,.22);
+  transition: transform .25s ease, background .25s ease, box-shadow .25s ease;
+  position: relative;
+  z-index: 3;
+}
+
+.open-button svg {
+  width: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  transition: transform .25s ease;
+}
+
+.open-button:hover { background: #702a35; transform: translateY(-2px); box-shadow: 0 16px 32px rgba(90,31,41,.28); }
+.open-button:hover svg { transform: translateX(-4px); }
+.open-button:active { transform: translateY(0) scale(.98); }
+
+.ornament {
+  width: 220px;
+  height: 12px;
+  opacity: .55;
+  background:
+    radial-gradient(circle, var(--gold) 1.5px, transparent 2px) center / 16px 12px repeat-x,
+    linear-gradient(transparent 45%, var(--gold) 48%, transparent 52%);
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
+
+.ornament--top { position: absolute; top: 26px; }
+.ornament--bottom { position: absolute; bottom: 18px; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(18px) scale(.985); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
+@media (max-width: 560px) {
+  .invitation { width: 100%; padding: 12px; }
+  .hero { min-height: calc(100vh - 24px); padding: 40px 20px 34px; }
+  .couple { gap: 8px; }
+  .name { font-size: clamp(1.8rem, 9.5vw, 3.2rem); letter-spacing: -1px; }
+  .seal { width: 50px; height: 50px; }
+  .verse { margin-bottom: 12px; }
+  .details { margin-bottom: 14px; }
+  .detail { padding: 4px 5px; }
+  .detail strong { font-size: .82rem; }
+  .detail:last-child strong { font-size: .86rem; }
+  .open-button { height: 50px; min-width: 178px; }
+  .ornament { width: 150px; }
+}
